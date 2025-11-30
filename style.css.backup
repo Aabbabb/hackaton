@@ -1,0 +1,496 @@
+:root {
+    --primary-color: #FF6B6B;
+    --secondary-color: #4ECDC4;
+    --accent-color: #FFE66D;
+    --dark-bg: #2d3436;
+    --light-text: #f1f2f6;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --font-heading: 'Fredoka', sans-serif;
+    --font-body: 'Nunito', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    height: 100vh;
+    overflow: hidden;
+    color: #2d3436;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.dashboard-container {
+    display: flex;
+    width: 95vw;
+    height: 90vh;
+    margin: 5vh auto;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 25px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 300px;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+}
+
+.logo-area h1 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    text-shadow: 2px 2px 0px var(--accent-color);
+}
+
+.logo-area p {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.stats-card,
+.timer-card,
+.timetable-card {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.stats-card h3,
+.timer-card h3,
+.timetable-card h3 {
+    font-family: var(--font-heading);
+    color: var(--secondary-color);
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.streak-count {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    transition: transform 0.2s;
+}
+
+.badges-container {
+
+    .challenge-card p {
+        font-size: 0.8rem;
+        margin-bottom: 8px;
+        line-height: 1.3;
+    }
+
+    .small-btn {
+        background: white;
+        color: #667eea;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-family: var(--font-body);
+        font-weight: bold;
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .small-btn:hover {
+        transform: scale(1.05);
+    }
+
+    .timetable-card {
+        text-align: left;
+    }
+
+    .course-input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+
+    .course-input {
+        padding: 6px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        outline: none;
+    }
+
+    .course-input:focus {
+        border-color: var(--secondary-color);
+    }
+
+    .course-list {
+        max-height: 120px;
+        overflow-y: auto;
+        margin-bottom: 6px;
+    }
+
+    .empty-state {
+        font-size: 0.75rem;
+        color: #999;
+        text-align: center;
+        font-style: italic;
+        padding: 8px;
+    }
+
+    .course-item {
+        background: #f8f9fa;
+        padding: 6px;
+        border-radius: 6px;
+        margin-bottom: 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.75rem;
+    }
+
+    .course-item-info {
+        flex: 1;
+    }
+
+    .course-item-name {
+        font-weight: bold;
+        color: #2d3436;
+    }
+
+    .course-item-time {
+        font-size: 0.7rem;
+        color: #666;
+    }
+
+    .course-item-delete {
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        padding: 3px 6px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.7rem;
+    }
+
+    .course-item-delete:hover {
+        background: #ff5252;
+    }
+
+    .control-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .control-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 4px;
+        color: #555;
+        font-size: 0.85rem;
+    }
+
+    select {
+        width: 100%;
+        padding: 6px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        outline: none;
+        cursor: pointer;
+    }
+
+    .timer-display {
+        font-size: 2rem;
+        font-weight: 700;
+        font-family: 'Courier New', monospace;
+        color: #2d3436;
+        margin: 8px 0;
+    }
+
+    .timer-controls {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 6px;
+    }
+
+    .timer-btn {
+        background: #f1f2f6;
+        border: none;
+        padding: 5px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background 0.2s;
+    }
+
+    .timer-btn:hover {
+        background: #dfe6e9;
+    }
+
+    #timerStatus {
+        font-size: 0.75rem;
+        color: #888;
+        font-style: italic;
+    }
+
+    .action-btn-large {
+        background: var(--secondary-color);
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 12px;
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        box-shadow: 0 4px 0 #3bb0a8;
+    }
+
+    .action-btn-large:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 0 #3bb0a8;
+    }
+
+    .action-btn-large:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 #3bb0a8;
+    }
+
+    .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .chat-header {
+        padding: 15px 25px;
+        background: rgba(255, 255, 255, 0.3);
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    #apiKeyInput {
+        padding: 8px 15px;
+        border-radius: 20px;
+        border: 1px solid #ddd;
+        width: 250px;
+        font-size: 0.8rem;
+        outline: none;
+        background: rgba(255, 255, 255, 0.8);
+    }
+
+    .chat-window {
+        flex: 1;
+        padding: 25px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        scroll-behavior: smooth;
+    }
+
+    .message {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        max-width: 80%;
+        animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    @keyframes popIn {
+        0% {
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .message.user-message {
+        align-self: flex-end;
+        flex-direction: row-reverse;
+    }
+
+    .message.ai-message {
+        align-self: flex-start;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.4rem;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        flex-shrink: 0;
+    }
+
+    .bubble {
+        padding: 15px 20px;
+        border-radius: 20px;
+        font-size: 1rem;
+        line-height: 1.5;
+        position: relative;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        word-wrap: break-word;
+    }
+
+    .user-message .bubble {
+        background: var(--primary-color);
+        color: white;
+        border-bottom-right-radius: 4px;
+    }
+
+    .ai-message .bubble {
+        background: white;
+        color: #2d3436;
+        border-bottom-left-radius: 4px;
+    }
+
+    .input-area {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.6);
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+
+    input[type="text"] {
+        flex: 1;
+        padding: 15px 20px;
+        border-radius: 30px;
+        border: 2px solid transparent;
+        background: white;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    input[type="text"]:focus {
+        border-color: var(--secondary-color);
+        box-shadow: 0 2px 15px rgba(78, 205, 196, 0.3);
+    }
+
+    .action-btn {
+        width: 50px;
+        height: 50px;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.3rem;
+        transition: transform 0.2s, background 0.2s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .send-btn {
+        background: var(--primary-color);
+        color: white;
+    }
+
+    .send-btn:hover {
+        background: #ff5252;
+        transform: scale(1.1);
+    }
+
+    .surprise-btn {
+        background: var(--accent-color);
+        color: #2d3436;
+    }
+
+    .surprise-btn:hover {
+        background: #ffd93d;
+        transform: rotate(15deg) scale(1.1);
+    }
+
+    .floating-emoji {
+        position: absolute;
+        font-size: 2.5rem;
+        pointer-events: none;
+        animation: floatUp 4s ease-in forwards;
+        z-index: 100;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+        }
+
+        100% {
+            transform: translateY(-100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-container {
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+            border-radius: 0;
+        }
+
+        .sidebar {
+            width: 100%;
+            height: auto;
+            max-height: 35vh;
+            overflow-x: auto;
+            padding: 10px;
+            gap: 10px;
+        }
+
+        .logo-area h1 {
+            font-size: 1.2rem;
+        }
+
+        .stats-card,
+        .timer-card,
+        .challenge-card,
+        .timetable-card {
+            min-width: 140px;
+        }
+    }

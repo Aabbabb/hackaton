@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funny AI Study Buddy 🎓</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Nunito:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo-area">
+                <h1>Study Buddy 🎓</h1>
+                <p>Learn with a laugh!</p>
+            </div>
+
+            <div class="stats-card">
+                <h3>🔥 Streak & Badges</h3>
+                <div class="streak-count" id="streakCount">0 Points</div>
+                <div class="badges-container">
+                    <div class="badge locked" title="Novice Learner: Ask 5 questions">🥚</div>
+                    <div class="badge locked" title="Quiz Master: Complete 3 quizzes">🧠</div>
+                    <div class="badge locked" title="Focus Ninja: Complete 5 pomodoros">🥷</div>
+                </div>
+                <div class="mood-tracker">
+                    <p class="mood-label">Current Mood:</p>
+                    <div class="mood-display" id="moodDisplay">😊 Happy</div>
+                </div>
+            </div>
+
+            <div class="challenge-card">
+                <h3>📅 Daily Challenge</h3>
+                <p id="dailyChallengeText">Loading...</p>
+                <button id="completeChallengeBtn" class="small-btn">✅ Done</button>
+            </div>
+
+            <div class="control-group">
+                <label for="subjectSelect">📚 Subject</label>
+                <select id="subjectSelect">
+                    <option value="General">General Knowledge</option>
+                    <option value="Math">Math 🧮</option>
+                    <option value="Science">Science 🧬</option>
+                    <option value="History">History 📜</option>
+                    <option value="Coding">Coding 💻</option>
+                    <option value="Literature">Literature 📚</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="personalitySelect">🎭 Study Partner</label>
+                <select id="personalitySelect">
+                    <option value="funny">Funny Friend 🤪</option>
+                    <option value="strict">Strict Tutor 🧐</option>
+                    <option value="coach">Motivating Coach 🏆</option>
+                    <option value="robot">Robot Professor 🤖</option>
+                </select>
+            </div>
+
+            <div class="timetable-card">
+                <h3>📅 My Timetable</h3>
+                <div class="course-input-group">
+                    <input type="text" id="courseNameInput" placeholder="Course name..." class="course-input" />
+                    <input type="text" id="courseTimeInput" placeholder="e.g., Mon 9:00am" class="course-input" />
+                    <button id="addCourseBtn" class="small-btn">+ Add</button>
+                </div>
+                <div class="course-list" id="courseList">
+                    <p class="empty-state">No courses yet. Add one above!</p>
+                </div>
+                <button id="viewScheduleBtn" class="small-btn" style="margin-top: 10px; width: 100%;">📋 Ask AI to
+                    Help</button>
+                <button id="enableNotifBtn" class="small-btn" style="margin-top: 5px; width: 100%;">🔔 Enable
+                    Reminders</button>
+            </div>
+
+            <div class="timer-card">
+                <h3>🍅 Pomodoro Timer</h3>
+                <div class="timer-display" id="timerDisplay">25:00</div>
+                <div class="timer-controls">
+                    <button id="startTimerBtn" class="timer-btn">▶️</button>
+                    <button id="pauseTimerBtn" class="timer-btn">II</button>
+                    <button id="resetTimerBtn" class="timer-btn">🔄</button>
+                </div>
+                <p id="timerStatus">Ready to focus?</p>
+            </div>
+
+            <button id="quizBtn" class="action-btn-large">🧠 Take a Micro-Quiz</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="chat-header">
+                <div class="api-key-container">
+                    <input type="password" id="apiKeyInput" placeholder="Enter Gemini API Key (or use hardcoded)" />
+                </div>
+            </header>
+
+            <div class="chat-window" id="chatWindow">
+                <div class="message ai-message">
+                    <div class="avatar">🤖</div>
+                    <div class="bubble">
+                        Hi! I'm your Funny AI Study Buddy with mood tracking! Add your courses, enable notifications,
+                        pick a subject, or ask me anything!
+                        I'll detect your mood and adapt my responses. 🎭✨
+                    </div>
+                </div>
+            </div>
+
+            <footer class="input-area">
+                <button id="surpriseBtn" class="action-btn surprise-btn" title="Surprise Me!">🎁</button>
+                <input type="text" id="userInput" placeholder="Ask a question or type 'Help'..." autocomplete="off">
+                <button id="sendBtn" class="action-btn send-btn">🚀</button>
+            </footer>
+        </main>
+    </div>
+
+    <div id="emojiContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
